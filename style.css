@@ -1,0 +1,157 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    overflow:hidden;
+    color:white;
+}
+
+/* Background animé cyber */
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+        radial-gradient(circle at 20% 20%, #ff00ff30, transparent 40%),
+        radial-gradient(circle at 80% 80%, #00ffff30, transparent 40%),
+        radial-gradient(circle at 50% 50%, #ff000020, transparent 60%);
+    animation: moveBg 8s infinite alternate ease-in-out;
+    z-index:0;
+}
+
+@keyframes moveBg{
+    from{ transform:translate(-10%, -10%) rotate(0deg); }
+    to{ transform:translate(10%, 10%) rotate(10deg); }
+}
+
+/* CONTAINER */
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    backdrop-filter: blur(20px);
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 40px rgba(0,255,255,0.3);
+    transition:0.5s;
+}
+
+.container:hover{
+    box-shadow:0 0 60px rgba(255,0,255,0.6);
+    transform:scale(1.03);
+}
+
+/* TITRE GLITCH */
+h1{
+    font-size:2.8rem;
+    text-transform:uppercase;
+    position:relative;
+    color:#fff;
+    letter-spacing:3px;
+}
+
+h1::before,
+h1::after{
+    content:attr(data-text);
+    position:absolute;
+    left:0;
+    width:100%;
+    opacity:0.8;
+}
+
+h1::before{
+    color:#00ffff;
+    z-index:-1;
+    animation:glitch1 1s infinite;
+}
+
+h1::after{
+    color:#ff00ff;
+    z-index:-2;
+    animation:glitch2 1s infinite;
+}
+
+@keyframes glitch1{
+    0%{transform:translate(2px,2px);}
+    50%{transform:translate(-2px,-2px);}
+    100%{transform:translate(2px,-2px);}
+}
+
+@keyframes glitch2{
+    0%{transform:translate(-2px,-2px);}
+    50%{transform:translate(2px,2px);}
+    100%{transform:translate(-2px,2px);}
+}
+
+p{
+    margin:20px 0;
+    opacity:0.8;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:black;
+    color:#00ffff;
+    border:1px solid #00ffff;
+    transition:0.3s;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:0 0 15px #00ffff;
+    transform:scale(1.05);
+}
+
+/* BOUTON MATERCLASSE */
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:black;
+    color:#ff00ff;
+    border:2px solid #ff00ff;
+    font-weight:bold;
+    letter-spacing:2px;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+button:hover{
+    background:#ff00ff;
+    color:black;
+    box-shadow:0 0 25px #ff00ff,
+               0 0 50px #ff00ff;
+    transform:scale(1.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container{
+        width:90%;
+        padding:25px;
+    }
+    h1{
+        font-size:2rem;
+    }
+}
